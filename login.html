@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Safety | Login</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background: #f8f5f2;
+        }
+
+        .login-container {
+            width: 400px;
+            padding: 40px;
+
+            background: #ffffff;
+
+            border-radius: 18px;
+
+            box-shadow:
+                0 10px 35px rgba(0, 0, 0, 0.10);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 45px;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0;
+
+            color: #4b2e2e;
+        }
+
+        .subtitle {
+            text-align: center;
+
+            color: #777;
+
+            margin-top: 8px;
+            margin-bottom: 30px;
+
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: 600;
+
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 13px;
+
+            margin-bottom: 18px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 9px;
+
+            font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+
+            border-color: #9a6868;
+
+            box-shadow:
+                0 0 0 2px rgba(154, 104, 104, 0.12);
+        }
+
+        button {
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 9px;
+
+            background: #8f5b5b;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #704545;
+        }
+
+        .signup-link {
+            text-align: center;
+
+            margin-top: 22px;
+
+            color: #666;
+        }
+
+        .signup-link a {
+            color: #8f5b5b;
+
+            font-weight: bold;
+
+            text-decoration: none;
+        }
+
+        .signup-link a:hover {
+            text-decoration: underline;
+        }
+
+        .message {
+            padding: 10px;
+
+            margin-bottom: 18px;
+
+            border-radius: 8px;
+
+            background: #ffe5e5;
+
+            color: #9b2226;
+
+            text-align: center;
+
+            font-size: 14px;
+        }
+
+        .success {
+            background: #e5f5e5;
+
+            color: #276749;
+        }
+
+        @media (max-width: 500px) {
+
+            .login-container {
+                width: 90%;
+
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo">
+            🚗
+        </div>
+
+        <h1>
+            Driver Safety
+        </h1>
+
+        <div class="subtitle">
+            Driver Distraction & Drowsiness Detection System
+        </div>
+
+
+        <!-- Flash Messages -->
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="message
+                        {% if category == 'success' %}
+                            success
+                        {% endif %}
+                    ">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- Login Form -->
+
+        <form method="POST">
+
+            <label for="username">
+                Username or Email
+            </label>
+
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Enter username or email"
+                autocomplete="username"
+                required
+            >
+
+
+            <label for="password">
+                Password
+            </label>
+
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+            >
+
+
+            <button type="submit">
+                Login
+            </button>
+
+        </form>
+
+
+        <!-- Signup -->
+
+        <div class="signup-link">
+
+            Don't have an account?
+
+            <a href="{{ url_for('signup') }}">
+                Sign Up
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
